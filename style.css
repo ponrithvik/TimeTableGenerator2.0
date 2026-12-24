@@ -1,0 +1,178 @@
+/* ===== Page ===== */
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a237e, #00695c 55%, #6a1b9a) no-repeat fixed;
+}
+
+#Main{
+    width: 75%;
+    padding: 1rem;
+    text-align: center;
+    border-radius: 50px;
+    background-color: rgba(255, 255, 255, .18);
+    backdrop-filter: blur(8px);
+    border: .1rem solid rgba(255, 255, 255, .35);
+}
+
+.circle{
+    position: fixed;
+    width: 19%;
+    height: auto;
+    z-index: -1;
+    animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate{
+    from{ transform: rotate(0deg); }
+    to{ transform: rotate(360deg); }
+}
+
+/* ===== Text (headings, paragraphs, labels share one look) ===== */
+h1, h2, h3, p, label{
+    color: white;
+    font-weight: bold;
+    text-shadow: .1rem .1rem .1rem black;
+}
+
+h1, h2, h3, p{
+    margin: .5rem;
+    padding: .1rem;
+    border-radius: .5rem;
+}
+
+h1{ font-size: 2rem; text-align: center; }
+p{ font-size: 1rem; text-align: center; }
+label{ font-size: 1.5rem; }
+.msg{ color: #ffd0d0; }
+
+/* ===== Inputs ===== */
+input[type="number"], input[type="text"], select{
+    border: black .1rem solid;
+    border-radius: .5rem;
+    outline: none;
+    margin: .5rem;
+    padding: .1rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+input[type="number"]{
+    width: 3em;
+    height: 2em;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button{
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="text"]{
+    width: 10em;
+    height: 2em;
+}
+
+select{ padding: .3rem; }
+
+input:focus, select:focus{
+    border-color: #ffb300;
+    box-shadow: 0 0 .6rem #ffd54f;
+}
+
+/* ===== Buttons ===== */
+input[type="button"]{
+    width: 5rem;
+    height: 2.5rem;
+    margin: .5rem;
+    padding: .1rem;
+    border: black .1rem solid;
+    border-radius: .5rem;
+    outline: none;
+    background: hsl(0, 1%, 14%);
+    color: white;
+    text-shadow: .1rem .1rem .1rem black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#generateBtn{ background: linear-gradient(#00c853, #00897b); }
+#cancelBtn{ background: linear-gradient(#ff5252, #c62828); }
+#exportBtn{ background: linear-gradient(#448aff, #1565c0); }
+
+input[type="button"]:disabled{ opacity: .45; cursor: not-allowed; }
+input[type="button"]:not(:disabled):hover{ filter: brightness(1.2); transform: translateY(-.1rem); }
+
+/* ===== Progress bar ===== */
+progress{
+    width: 80%;
+    height: 1.5rem;
+    accent-color: #00e676;
+}
+progress::-webkit-progress-bar{ background: rgba(0, 0, 0, .35); border-radius: 1rem; }
+progress::-webkit-progress-value{ background: linear-gradient(90deg, #00e676, #2979ff, #d500f9); border-radius: 1rem; }
+progress::-moz-progress-bar{ background: linear-gradient(90deg, #00e676, #2979ff, #d500f9); border-radius: 1rem; }
+
+/* ===== Level boxes (one colour variable per level) ===== */
+details.level{
+    --c: #999;
+    margin: .7rem auto;
+    padding: .6rem;
+    text-align: left;
+    border-radius: 1rem;
+    border-left: .7rem solid var(--c);
+    background: color-mix(in srgb, var(--c) 28%, transparent);
+}
+details.level[data-level="Pre-Primary"]{ --c: #d81b60; }
+details.level[data-level="Primary"]{ --c: #ef6c00; }
+details.level[data-level="Middle"]{ --c: #00897b; }
+details.level[data-level="High"]{ --c: #5e35b1; }
+
+details.level summary{
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.subj{ margin: .2rem 0; }
+.subj input.sn{ width: 9em; }
+.subj input.tn{ width: 22em; }
+
+/* ===== Results table (cell colours are set by the code) ===== */
+#table{ overflow-x: auto; margin-top: .5rem; }
+
+table{
+    margin: auto;
+    border-collapse: collapse;
+    font-weight: bold;
+}
+
+th, td{
+    padding: .4rem .6rem;
+    border: .1rem solid #222;
+    background: #f5f5f5;
+    font-size: .9rem;
+}
+
+/* ===== Teacher availability ===== */
+#availBox{ --c: #f9a825; }
+.subj label{ font-size: 1.1rem; }
+.subj input.av{ width: 20em; }
+
+/* ===== How it works page ===== */
+#guide{ text-align: left; }
+#guide h1{ text-align: center; }
+#guide p, #guide li{ color: #fff; text-align: left; font-size: 1.05rem; font-weight: normal; line-height: 1.5; }
+#guide b{ color: #ffd54f; }
+#guide code{ background: rgba(0, 0, 0, .4); color: #fff; padding: .1rem .4rem; border-radius: .3rem; }
+#guide table{ margin: .5rem auto; }
+#guide td, #guide th{ color: #222; text-align: left; }
+.step{ background: rgba(0, 0, 0, .25); border-radius: 1rem; padding: .4rem 1.2rem; margin: .8rem 0; }
+.step h2{ margin: .3rem 0; font-size: 1.4rem; }
+#guide > input[type="button"]{ display: block; margin: 1rem auto; }
+
+#notice{ white-space: pre-line; text-align: left; color: #ffe082; font-weight: normal; }

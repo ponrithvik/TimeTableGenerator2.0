@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+    <title>School Time Table Generator</title>
+</head>
+<body>
+    <img class="circle" src="Circle.png" style="top: -10%; left: -10%;">
+    <img class="circle" src="Circle.png" style="top: -10%; right: -10%;">
+    <img class="circle" src="Circle.png" style="bottom: -10%; right: -10%;">
+    <img class="circle" src="Circle.png" style="bottom: -10%; left: -10%;">
+
+    <div id="Main">
+        <div id="guide">
+            <h1>How it works</h1>
+            <p>This tool builds timetables for a whole school in one go: one for every class and one for every teacher, with no teacher ever in two places at once. Read these steps once and you will know how to fill in every box.</p>
+
+            <div class="step"><h2>1. Choose the school levels</h2>
+                <p>There are four boxes: <b>Pre-Primary, Primary, Middle and High</b>. Tick <b>Include</b> on every level your school has and leave the others unticked. Each level has its own settings, so they can have different days and periods.</p></div>
+
+            <div class="step"><h2>2. Set the level's timetable shape</h2>
+                <ul>
+                    <li><b>Days per week:</b> 5 or 6.</li>
+                    <li><b>Periods per day:</b> a whole number from 1 to 12.</li>
+                    <li><b>Max periods per teacher per day:</b> from 1 up to the periods per day. For example, with 8 periods a day, a limit of 6 gives every teacher at least 2 free periods daily.</li>
+                </ul></div>
+
+            <div class="step"><h2>3. Pick the grades and the number of subjects</h2>
+                <ul>
+                    <li><b>From / to:</b> choose from Prep 1, Prep 2, Grade 1 &hellip; Grade 12. "From" must not come after "to".</li>
+                    <li><b>Subjects:</b> how many subjects every class in this level studies (1 to 15).</li>
+                    <li>Click <b>Set up</b>. This creates the boxes for sections and subjects. Click it again if you change the grades or the number of subjects (this clears what you typed in that level).</li>
+                </ul></div>
+
+            <div class="step"><h2>4. Enter the sections per grade</h2>
+                <p>After Set up, each grade has a box. Type how many sections (classes) that grade has, from 1 to 10. Two sections of Grade 1 become "Primary 1-A" and "Primary 1-B". The whole school can have up to 120 classes.</p></div>
+
+            <div class="step"><h2>5. Fill in each subject row</h2>
+                <p>Every row has four boxes, from left to right:</p>
+                <ol>
+                    <li><b>Subject name:</b> up to 30 characters. Each name can be used once per level.</li>
+                    <li><b>/wk:</b> how many periods per week each class has of this subject.</li>
+                    <li><b>Number of teachers:</b> how many teachers teach this subject (1 to 20).</li>
+                    <li><b>Teacher names:</b> separated by commas, for example <code>Mr. Rao, Ms. Iyer</code>. The count must match the number in box 3.</li>
+                </ol>
+                <p><b>Golden rule:</b> the /wk numbers of all subjects in a level must add up to <b>days &times; periods per day</b>. With 6 days and 8 periods that is 48. A subject can have at most 2 periods a day, so at most 2 &times; days a week (12 with 6 days).</p>
+                <p><b>Shared teachers:</b> the same name may appear in several rows. See step 6.</p></div>
+
+            <div class="step"><h2>6. Shared teachers (one person, many subjects or levels)</h2>
+                <ul>
+                    <li>Type the <b>same name</b> in more than one subject row, or in more than one level, and the app treats it as <b>one person</b>. They get one teacher timetable showing all their classes, and are never in two classes in the same period, even across levels (period 1 is the same time everywhere).</li>
+                    <li><b>Spelling must match exactly</b>, apart from capital letters and extra spaces. <code>Mr. Rao</code> and <code>Mr Rao</code> are treated as two different people, who could be booked at the same time. Copy the name carefully.</li>
+                    <li>If two <b>different</b> people share a name, add an initial to keep them apart: <code>Mr. Rao K</code> and <code>Mr. Rao S</code>.</li>
+                    <li>Do not list the same name twice inside <b>one subject</b>. That gives an error.</li>
+                    <li>A shared teacher's workload is added up across everything they teach. Their daily limit is the lowest limit among their levels. Their availability is typed once and applies to every class.</li>
+                    <li><b>Example:</b> Mr. Rao is listed for English in Primary and for English in Middle. In the Teacher view his table shows both levels, and the availability list shows him once.</li>
+                    <li><b>After Generate</b>, a notice under the progress bar lists every shared teacher and what they teach. It also warns about names that look alike but were spelled differently. Read it to confirm that the sharing is what you intended.</li>
+                </ul></div>
+
+            <div class="step"><h2>7. Teacher availability (optional)</h2>
+                <p>Open the <b>Teacher availability</b> box once all names are typed and click <b>Load teachers</b>. Every teacher appears with a box that says <code>All</code>. To limit a teacher, type the days they can work, for example <code>Monday, Wednesday, Thursday, Friday</code>. Three letters are enough (<code>Mon, Wed, Thu</code>). Leave <code>All</code> for teachers who are free every day. If you change names later, click Load teachers again. Your typed days are kept.</p></div>
+
+            <div class="step"><h2>8. Generate</h2>
+                <p>Click <b>Generate</b>. A progress bar shows the work and <b>Cancel</b> stops it. It gives up after 25 seconds if the setup is too tight. If a box is wrong, a message under the bar tells you exactly what to fix.</p></div>
+
+            <div class="step"><h2>9. What you get</h2>
+                <ul>
+                    <li>A <b>View</b> dropdown: pick <b>Class</b> or <b>Teacher</b>, then choose the name in the second dropdown.</li>
+                    <li>A table with days down the side and periods across the top. A class table shows subjects. A teacher table shows "class &middot; subject" and a dash for free periods.</li>
+                    <li>Each subject has its own soft colour. The top-left cell is coloured by school level.</li>
+                    <li><b>Export to Excel</b> downloads <code>School_Timetables.xlsx</code> with two sheets (Classes and Teachers) in the same colours.</li>
+                </ul></div>
+
+            <div class="step"><h2>The rules every timetable follows</h2>
+                <ul>
+                    <li>A teacher is never in two classes in the same period, even across levels.</li>
+                    <li>A subject is never in two consecutive periods in a class, and appears at most twice a day.</li>
+                    <li>A teacher never exceeds their daily limit and is never booked on an unavailable day.</li>
+                    <li>Every class gets exactly the sessions per week you entered.</li>
+                    <li>Period 1 on a day is the same time in every level.</li>
+                </ul></div>
+
+            <div class="step"><h2>Worked example</h2>
+                <p>Primary, Grade 1 to 2, 2 sections each, 6 days, 8 periods, max 6 per teacher per day. That is 48 periods per class. 6 subjects:</p>
+                <table>
+                    <tr><th>Subject</th><th>/wk</th><th>Teachers</th><th>Names</th></tr>
+                    <tr><td>English</td><td>9</td><td>2</td><td>Mr. Rao, Ms. Iyer</td></tr>
+                    <tr><td>Maths</td><td>9</td><td>2</td><td>Mrs. Khan, Mr. Das</td></tr>
+                    <tr><td>Science</td><td>8</td><td>2</td><td>Ms. Nair, Mr. Singh</td></tr>
+                    <tr><td>Social</td><td>8</td><td>2</td><td>Mrs. Reddy, Mr. Bose</td></tr>
+                    <tr><td>Hindi</td><td>7</td><td>2</td><td>Ms. Verma, Mr. Gupta</td></tr>
+                    <tr><td>Computer</td><td>7</td><td>2</td><td>Mr. Pillai, Ms. Joshi</td></tr>
+                </table>
+                <p>9+9+8+8+7+7 = 48, so it works. Result: 4 class timetables and 12 teacher timetables.</p></div>
+
+            <div class="step"><h2>If you see an error</h2>
+                <table>
+                    <tr><th>Message</th><th>What to do</th></tr>
+                    <tr><td>Sessions per week add up to X, but each class has Y periods</td><td>Change the /wk numbers so the total equals days &times; periods.</td></tr>
+                    <tr><td>You said N teachers but listed M names</td><td>Make the number box and the names agree.</td></tr>
+                    <tr><td>Click 'Set up' &hellip;</td><td>Click Set up in that level, or untick Include.</td></tr>
+                    <tr><td>Teacher would need N periods but can only take M</td><td>Add another teacher to that subject, or give them more days.</td></tr>
+                    <tr><td>Couldn't find a timetable in time</td><td>Add teachers, widen availability, lower the daily limit pressure, or reduce sections.</td></tr>
+                    <tr><td>&hellip; is not a day</td><td>Use day names like Monday, or type All.</td></tr>
+                </table></div>
+
+            <input type="button" value="Start" id="startBtn" style="width:9rem">
+        </div>
+
+        <div id="app" hidden>
+        <h1>School Time Table Generator</h1>
+        <input type="button" value="How it works" id="helpBtn" style="width:9rem">
+
+        <div id="inputs">
+
+            <div id="levels"></div>
+
+            <details class="level" id="availBox" data-level="Teachers">
+                <summary>Teacher availability</summary>
+                <p>Set up your levels and type teacher names first, then click Load teachers. Type the days each teacher can work, like Monday, Wednesday, Friday, or All.</p>
+                <input type="button" value="Load teachers" id="loadTeachers" style="width:9rem">
+                <div id="availList"></div>
+            </details>
+
+            <input type="button" value="Generate" id="generateBtn" py-click="generate">
+            <input type="button" value="Cancel" id="cancelBtn" py-click="cancel" disabled>
+        </div>
+
+        <progress id="bar" max="100" value="0" hidden></progress>
+        <p id="status"></p>
+        <p id="notice"></p>
+        <textarea id="cfg" hidden></textarea>
+
+        <div id="results" hidden>
+            <label>View:</label>
+            <select id="kind" py-change="on_kind"><option>Class</option><option>Teacher</option></select>
+            <select id="item" py-change="show"></select>
+            <input type="button" value="Export to Excel" id="exportBtn" py-click="export_xlsx" style="width:9rem">
+            <div id="table"></div>
+        </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="py" src="main.py"></script>
+</body>
+</html>
